@@ -1,0 +1,245 @@
+<!DOCTYPE html>
+<html lang="ms">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sistem OPR SK Daha</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <style>
+        body { font-family: 'Inter', sans-serif; background-color: #f3f4f6; }
+        @media print {
+            .no-print { display: none; }
+            body { background-color: white; }
+            .print-container { box-shadow: none; border: none; width: 100%; margin: 0; padding: 0; }
+            .page-break { page-break-before: always; }
+        }
+        .report-card { background: white; border: 1px solid #e5e7eb; box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1); }
+        .dashed-border { border: 2px dashed #d1d5db; }
+    </style>
+</head>
+<body class="p-4 md:p-8">
+
+    <div class="max-w-4xl mx-auto">
+        
+        <!-- Header Section (Dashboard) -->
+        <div class="no-print mb-8 bg-blue-700 text-white p-6 rounded-xl shadow-lg">
+            <h1 class="text-2xl font-bold italic">SISTEM OPR SK DAHA</h1>
+            <p class="text-blue-100 text-sm mt-1">Sila isi maklumat program di bawah dan tekan butang Cetak.</p>
+        </div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-3 gap-8">
+            
+            <div class="lg:col-span-1 no-print space-y-6">
+                <div class="bg-white p-6 rounded-xl shadow-sm border border-gray-200">
+                    <h2 class="font-bold text-gray-800 mb-4 flex items-center">
+                        <svg class="w-5 h-5 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M11 5H6a2 2 0 00-2 2v11a2 2 0 002 2h11a2 2 0 002-2v-5m-1.414-9.414a2 2 0 112.828 2.828L11.828 15H9v-2.828l8.586-8.586z"></path></svg>
+                        Konfigurasi Laporan
+                    </h2>
+                    
+                    <div class="space-y-4">
+                        <div>
+                            <label class="block text-xs font-semibold text-gray-600 uppercase">Muat Naik Logo SK Daha</label>
+                            <input type="file" id="logoInput" accept="image/*" class="mt-1 block w-full text-xs text-gray-500 file:mr-4 file:py-2 file:px-4 file:rounded-full file:border-0 file:text-xs file:font-semibold file:bg-blue-50 file:text-blue-700 hover:file:bg-blue-100">
+                        </div>
+
+                        <div>
+                            <label class="block text-xs font-semibold text-gray-600 uppercase">Nama Program</label>
+                            <input type="text" id="in_nama" placeholder="Contoh: Kejohanan Sukan Tahunan" class="mt-1 block w-full border-gray-300 rounded-md shadow-sm focus:ring-blue-500 focus:border-blue-500 sm:text-sm p-2 border">
+                        </div>
+
+                        <div class="grid grid-cols-2 gap-2">
+                            <div>
+                                <label class="block text-xs font-semibold text-gray-600 uppercase">Tarikh</label>
+                                <input type="date" id="in_tarikh" class="mt-1 block w-full border-gray-300 rounded-md shadow-sm focus:ring-blue-500 focus:border-blue-500 sm:text-sm p-2 border">
+                            </div>
+                            <div>
+                                <label class="block text-xs font-semibold text-gray-600 uppercase">Masa</label>
+                                <input type="text" id="in_masa" placeholder="8:00 AM" class="mt-1 block w-full border-gray-300 rounded-md shadow-sm focus:ring-blue-500 focus:border-blue-500 sm:text-sm p-2 border">
+                            </div>
+                        </div>
+
+                        <div>
+                            <label class="block text-xs font-semibold text-gray-600 uppercase">Tempat / Medium</label>
+                            <input type="text" id="in_tempat" placeholder="Dewan Terbuka SK Daha" class="mt-1 block w-full border-gray-300 rounded-md shadow-sm focus:ring-blue-500 focus:border-blue-500 sm:text-sm p-2 border">
+                        </div>
+
+                        <div>
+                            <label class="block text-xs font-semibold text-gray-600 uppercase">Anjuran</label>
+                            <input type="text" id="in_anjuran" placeholder="Unit Kokurikulum" class="mt-1 block w-full border-gray-300 rounded-md shadow-sm focus:ring-blue-500 focus:border-blue-500 sm:text-sm p-2 border">
+                        </div>
+                    </div>
+                </div>
+
+                <button onclick="window.print()" class="w-full bg-green-600 hover:bg-green-700 text-white font-bold py-3 px-4 rounded-xl shadow-lg transition duration-200 flex items-center justify-center">
+                    <svg class="w-5 h-5 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 17h2a2 2 0 002-2v-4a2 2 0 00-2-2H5a2 2 0 00-2 2v4a2 2 0 002 2h2m2 4h6a2 2 0 002-2v-4a2 2 0 00-2-2H9a2 2 0 00-2 2v4a2 2 0 002 2zm8-12V5a2 2 0 00-2-2H9a2 2 0 00-2 2v4h10z"></path></svg>
+                    Cetak Laporan OPR
+                </button>
+            </div>
+
+            <div class="lg:col-span-2">
+                <div id="opr-document" class="report-card p-8 min-h-[11in] bg-white text-black relative">
+                    
+                    <!-- Header OPR -->
+                    <div class="flex items-center border-b-2 border-black pb-4 mb-6">
+                        <div class="w-24 h-24 flex-shrink-0 bg-gray-100 rounded-lg flex items-center justify-center overflow-hidden border">
+                            <img id="schoolLogo" src="https://placehold.co/100x100/e2e8f0/475569?text=LOGO" alt="Logo Sekolah" class="w-full h-full object-contain">
+                        </div>
+                        <div class="ml-6 flex-grow text-center">
+                            <h2 class="text-xl font-bold uppercase leading-tight">SK DAHA, JALAN BAU/LUNDU</h2>
+                            <h3 class="text-lg font-semibold uppercase">LAPORAN SATU HALAMAN (OPR)</h3>
+                            <p class="text-sm italic">"Ilmu Penyuluh Hidup"</p>
+                        </div>
+                        <div class="w-24"></div> <!-- Spacer for balance -->
+                    </div>
+
+                    <!-- Content Grid -->
+                    <div class="grid grid-cols-1 gap-4 text-sm">
+                        
+                        <div class="grid grid-cols-4 border border-black">
+                            <div class="col-span-1 bg-gray-100 p-2 font-bold border-r border-black">NAMA PROGRAM</div>
+                            <div id="out_nama" class="col-span-3 p-2 font-semibold uppercase">SILA ISI NAMA PROGRAM</div>
+                        </div>
+
+                        <div class="grid grid-cols-4 border border-black -mt-4">
+                            <div class="col-span-1 bg-gray-100 p-2 font-bold border-r border-black border-b">TARIKH</div>
+                            <div id="out_tarikh" class="col-span-1 p-2 border-r border-black border-b">-</div>
+                            <div class="col-span-1 bg-gray-100 p-2 font-bold border-r border-black border-b">MASA</div>
+                            <div id="out_masa" class="col-span-1 p-2 border-b">-</div>
+                            
+                            <div class="col-span-1 bg-gray-100 p-2 font-bold border-r border-black">TEMPAT</div>
+                            <div id="out_tempat" class="col-span-1 p-2 border-r border-black">-</div>
+                            <div class="col-span-1 bg-gray-100 p-2 font-bold border-r border-black">ANJURAN</div>
+                            <div id="out_anjuran" class="col-span-1 p-2">-</div>
+                        </div>
+
+                        <!-- Objekti / Pengisian -->
+                        <div class="border border-black p-2 bg-gray-100 font-bold -mt-4">OBJEKTIF & PENGISIAN</div>
+                        <div class="border border-black p-3 min-h-[100px] -mt-4 italic">
+                            <textarea id="in_objektif" class="w-full h-full border-none focus:ring-0 resize-none no-print" placeholder="Tulis objektif di sini..."></textarea>
+                            <div id="out_objektif" class="hidden print:block whitespace-pre-wrap"></div>
+                        </div>
+
+                        <div class="border border-black p-2 bg-gray-100 font-bold -mt-4 text-center">GAMBAR AKTIVITI</div>
+                        <div class="border border-black p-4 -mt-4 grid grid-cols-2 gap-4">
+                            <div class="space-y-2">
+                                <div class="aspect-video dashed-border flex items-center justify-center bg-gray-50 overflow-hidden">
+                                    <img id="img1" class="hidden w-full h-full object-cover">
+                                    <input type="file" accept="image/*" onchange="previewImg(this, 'img1')" class="no-print text-[10px]">
+                                </div>
+                                <div class="aspect-video dashed-border flex items-center justify-center bg-gray-50 overflow-hidden">
+                                    <img id="img2" class="hidden w-full h-full object-cover">
+                                    <input type="file" accept="image/*" onchange="previewImg(this, 'img2')" class="no-print text-[10px]">
+                                </div>
+                            </div>
+                            <div class="space-y-2">
+                                <div class="aspect-video dashed-border flex items-center justify-center bg-gray-50 overflow-hidden">
+                                    <img id="img3" class="hidden w-full h-full object-cover">
+                                    <input type="file" accept="image/*" onchange="previewImg(this, 'img3')" class="no-print text-[10px]">
+                                </div>
+                                <div class="aspect-video dashed-border flex items-center justify-center bg-gray-50 overflow-hidden">
+                                    <img id="img4" class="hidden w-full h-full object-cover">
+                                    <input type="file" accept="image/*" onchange="previewImg(this, 'img4')" class="no-print text-[10px]">
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Analisis SWOT / Refleksi -->
+                        <div class="grid grid-cols-2 border border-black -mt-4">
+                            <div class="border-r border-black">
+                                <div class="bg-gray-100 p-1 font-bold border-b border-black text-center text-xs">KEKUATAN / KELEBIHAN</div>
+                                <textarea class="w-full p-2 h-24 text-xs focus:ring-0 border-none no-print" placeholder="Senaraikan kekuatan..."></textarea>
+                                <div class="hidden print:block p-2 text-xs min-h-[6rem] italic">Sila isi kekuatan program</div>
+                            </div>
+                            <div>
+                                <div class="bg-gray-100 p-1 font-bold border-b border-black text-center text-xs">KEKANGAN / PENAMBAHBAIKAN</div>
+                                <textarea class="w-full p-2 h-24 text-xs focus:ring-0 border-none no-print" placeholder="Senaraikan kekangan..."></textarea>
+                                <div class="hidden print:block p-2 text-xs min-h-[6rem] italic">Sila isi penambahbaikan</div>
+                            </div>
+                        </div>
+
+                        <!-- Tandatangan -->
+                        <div class="mt-8 grid grid-cols-2 gap-20">
+                            <div class="text-center">
+                                <p>Disediakan oleh:</p>
+                                <div class="mt-12 border-t border-black pt-1 mx-auto w-48"></div>
+                                <p class="text-xs">(Setiausaha Program)</p>
+                            </div>
+                            <div class="text-center">
+                                <p>Disahkan oleh:</p>
+                                <div class="mt-12 border-t border-black pt-1 mx-auto w-48"></div>
+                                <p class="text-xs">Guru Besar SK Daha</p>
+                            </div>
+                        </div>
+
+                    </div>
+
+                    <!-- Footer -->
+                    <div class="absolute bottom-4 left-0 right-0 text-center text-[10px] text-gray-400">
+                        Dicetak secara digital melalui Sistem OPR SK Daha
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Synchronize inputs with preview
+        const inputs = ['in_nama', 'in_tarikh', 'in_masa', 'in_tempat', 'in_anjuran'];
+        
+        inputs.forEach(id => {
+            const inputEl = document.getElementById(id);
+            const outputEl = document.getElementById(id.replace('in_', 'out_'));
+            
+            inputEl.addEventListener('input', () => {
+                outputEl.innerText = inputEl.value || '-';
+                if (id === 'in_nama') outputEl.innerText = (inputEl.value || 'SILA ISI NAMA PROGRAM').toUpperCase();
+            });
+        });
+
+        // Special handling for Objectives for print view
+        const objInput = document.getElementById('in_objektif');
+        const objOutput = document.getElementById('out_objektif');
+        objInput.addEventListener('input', () => {
+            objOutput.innerText = objInput.value;
+        });
+
+        // Logo Upload Handler
+        document.getElementById('logoInput').addEventListener('change', function(e) {
+            const file = e.target.files[0];
+            if (file) {
+                const reader = new FileReader();
+                reader.onload = function(event) {
+                    document.getElementById('schoolLogo').src = event.target.result;
+                };
+                reader.readAsDataURL(file);
+            }
+        });
+
+        // Activity Image Preview
+        function previewImg(input, targetId) {
+            const imgEl = document.getElementById(targetId);
+            if (input.files && input.files[0]) {
+                const reader = new FileReader();
+                reader.onload = function(e) {
+                    imgEl.src = e.target.result;
+                    imgEl.classList.remove('hidden');
+                    input.classList.add('opacity-0'); // Hide the input after selection to keep it clean
+                };
+                reader.readAsDataURL(input.files[0]);
+            }
+        }
+
+        // Before Printing: Clean up the UI
+        window.onbeforeprint = () => {
+            // Transfer current textarea values to their printable divs if not already done
+            document.querySelectorAll('textarea').forEach(tx => {
+                const printDiv = tx.nextElementSibling;
+                if (printDiv && printDiv.classList.contains('print:block')) {
+                    printDiv.innerText = tx.value || '(Tiada Maklumat)';
+                }
+            });
+        };
+    </script>
+</body>
+</html>
